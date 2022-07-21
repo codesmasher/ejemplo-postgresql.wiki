@@ -14,7 +14,22 @@ FROM
 
 Debes saber que _**PostgreSQL**_ evalúa la sentencia `FROM` antes de `SELECT` por lo que se inicialmente se busca la tabla `table_name` y luego se evalúa el `select_list`. El archivo [select_basic](https://github.com/codesmasher/ejemplo-postgresql/blob/development/querying/select_basic.sql) presenta de forma sencilla un ejemplo de uso del `SELECT`.
 
+### Uso de alias en las columnas
+Se puede agregar un _alias_ a las columnas resultantes de una _query_, existe tres sintaxis para hacerlo:
+```
+-- Usar AS (método recomendado)
+SELECT column_name AS column_alias;
 
+-- Dejar que Postgresql lo infiera
+SELECT column_name column_alias;
+
+-- Usar un alias con espacios en blanco 
+SELECT column_name AS "column alias";
+```
+
+Los _alias_ te permiten cambiar el nombre de alguna columna del `select_list` esto es efectivo cuando, por ejemplo, dos o más tablas de la _query_ comparten el mismo nombre de una (o varias) columnas, otro caso es cuándo se incluye un valor literal o se evalúa una expresión. El archivo [select_column_alias](https://github.com/codesmasher/ejemplo-postgresql/blob/development/querying/select_column_alias.sql) contiene una revisión del query anterior dónde se incluyen _alias_.
+
+## Ordenar resultados
 
 ***
 Más contenido en desarrollo ...
