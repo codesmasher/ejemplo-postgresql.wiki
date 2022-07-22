@@ -76,5 +76,32 @@ ORDER BY
     sort_expression DESC NULLS LAST;
 ```
 
-***
-Más contenido en desarrollo ...
+## Diferenciar entre filas
+Puedes diferenciar los resultados de una consulta manteniendo grupos de valores únicos, esto se logra con la sentencia `DISTINCT`. La sentencia puede ser aplicada a una o más columnas en el `select_list` la sintaxis queda:
+```
+SELECT
+    DISTINCT column1,
+    ...,
+    columnN
+FROM
+    table_name;
+```
+
+Entre más campos se incluyan en el `DISTINCT` se podrá limitar el número de filas que se obtiene por la `query`. Es recomendable utilizar `ORDER BY` para ordenar el resultado, el archivo [select_distinct](https://github.com/codesmasher/ejemplo-postgresql/blob/development/querying/select_distinct.sql) contiene un ejemplo de su uso.
+
+### Ampliar la diferenciación
+Existe una forma alternativa para usar la sentencia `DISTINCT`, su sintaxis es:
+```
+SELECT
+    DISTINC ON(column1) column_alias,
+    column2
+FROM
+    table_name
+ORDER BY
+    column1,
+    column2;
+```
+
+En este caso es obligatorio utilizar la sentencia `ORDER BY` debido a que _**PostgreSQL**_ tomara los valores unicos de `column1` y únicamente un solo valor de `column2`.
+
+La diferencia del uso entre la forma `DISTINCT ON` y la forma `DISTINCT` radica en la cantidad de valores que se obtendrá de la columna secundaria.
