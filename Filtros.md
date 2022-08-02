@@ -38,3 +38,27 @@ La siguiente tabla lista los operadores lógicos utilizados dentro de la sentenc
 | IS NULL | Devuelve `TRUE` si un valor es `NULL` |
 | NOT | Negar el resultado de otros operadores |
 
+## Sentencia `LIMIT`
+Para reducir el número de filas devueltas en un _query_ se puede utilizar la sentencia `LIMIT`. Su ejecución puede estar acompañada de la sentencia `OFFSET` y su sintaxis básica es la siguiente:
+```
+SELECT
+    select_list
+FROM
+    table_name
+LIMIT row_count OFFSET row_to_skip;
+```
+El valor indicado en `row_count` deberá se un número entero, en caso de indicar un valor decimal _**PostgreSQL**_ redondeara al entero más cercano, una cadena de texto o un boleano devolverá un error y un valor `NULL` devolverá todas las filas de la tabla.
+
+Tomando en cuenta que el indice de las filas de una tabla comienza en `0`, `row_to_skip` colocará el cursor de la tabla en la fila indicada por el valor entero dado. `OFFSET` aplica todas las recomendaciones de `LIMIT` en su declaración.
+
+Se recomienda usar `ORDER BY` antes de aplicar `LIMIT` ya que el resultado puede variar significativamente, con ello la sintaxis queda de la siguiente manera:
+```
+SELECT
+    select_list
+FROM
+    table_name
+ORDER BY
+    sort_expressions
+LIMIT row_count OFFSET row_to_skip;
+```
+
