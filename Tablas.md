@@ -37,6 +37,14 @@ CREATE TABLE products (
 );
 ``` 
 
+Diferencia de errores entre una restricción sin identificar y una con nombre:
+
+```
+ERROR:  new row for relation "products" violates check constraint "products_price_check"
+
+ERROR:  new row for relation "products" violates check constraint "positive_price"
+```
+
 ### Not Null
 
 La restricción de tipo `NOT NULL` especifica que la columna de la tabla no acepta el valor `NULL`, con ello se evita que datos relevantes sean omitidos cuando se registra o se actualiza una fila en la tabla. La declaración de la restricción `NOT NULL` siempre se declara a nivel de columna y no es posible declararla con un nombre explicito.
@@ -52,7 +60,40 @@ No es necesario declarar cuando una columna puede recibir el valor `NULL`, _**Po
 
 ### Check
 
-La restricción de tipo `CHECK` permite especificar 
+La restricción de tipo `CHECK` permite especificar que el valor de una columna debe satisfacer una expresión lógica para poder insertar o actualizar la fila. Toma de ejemplo la definición de la siguiente tabla:
+
+```
+CREATE TABLE products (
+    product_no integer,
+    name text,
+    price numeric CHECK (price > 0),
+    discount_price numeric CHECK (discount_price > 0)
+);
+```
+En este caso, tanto la columna `price` como la columna `discount_price` incluyen una restricción `CHECK` para evitar registrar valores negativos, cuando se inserte una nueva fila, _**PostgreSQL**_ validará la expresión lógica y deterinará si el registro será incluido en la tabla. Supongamos entonces que además de prevenir que los campos númericos sean negativos queremos evitar que `discount_price` sea mayor que el valor de la columna `price` entonces podremos declarar la restricción de la siguiente manera:
+
+```
+CREATE TABLE products (
+    product_no integer,
+    name text,
+    price numeric,
+    CHECK (price > 0),
+    discount_price numeric,
+    CHECK (discount_price > 0 AND price > discount_price)
+);
+```
+En este nuevo ejemplo las declaraciones de las restricciones están al nivel de la tabla, definir de una manera u otra es indistinto en _**PostgreSQL**_, dependerá del diseñador de la base de datos elegir la forma en la que las restricciones deberán ser definidas. Un último ejemplo de para este caso donde se combinan los dos tipos de declaración: 
+
+```
+CREATE TABLE products (
+    product_no integer,
+    name text,
+    price numeric CHECK (price > 0),
+    discount_price numeric CHECK (discount_price > 0),
+    CONSTRAINT valid_discount CHECK (price > discount_price)
+);
+```
+Se recomienda que las validaciones de tipo `CHECK` se hagan con información de la misma tabla, evite consultar columnas de otras tablas, en su lugar puede hacer uso de restricciones de tipo `FOREIGN KEY`. Recuerde que no es posible utilizar funciones definidas por el usuario dentro de la expresión lógica a validar.
 
 ### Unique
 
