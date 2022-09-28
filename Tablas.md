@@ -97,6 +97,18 @@ Se recomienda que las validaciones de tipo `CHECK` se hagan con información de 
 
 ### Unique
 
+La restricción `UNIQUE` declara que el valor de una columna no deberá repetirse entre las filas de la tabla. Al igual que la restricción `CHECK` es posible declarar la restricción a nivel de campo o a nivel de tabla, a continuación un ejemplo:
+
+```
+CREATE TABLE products (
+    product_no integer,
+    name text,
+    price numeric,
+    UNIQUE (product_no)
+);
+```
+Es posible definir una restricción de tipo `UNIQUE` a partir de una combinación de valores de un grupo de columnas 
+
 ### Primary Key
 
 ### Foreign Key
