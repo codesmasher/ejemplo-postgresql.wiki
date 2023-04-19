@@ -1,0 +1,3 @@
+Tabla estado que determina el avance de un proceso o evento, tiene 3 filas básicas; 0 - iniciado, 100 - terminado y -1 - cancelado, posteriormente se podrá agregar más columnas que determinan un porcentaje del avance de la tarea.
+
+Considere crear una tabla que registre los diferentes cambios en el campo de avance del proceso, tome por ejemplo una orden de compra del sistema de un almacen donde al registrar la solicitud de compra el campo estado obtiene un valor inicial 0, conforme se vaya avanzando el proceso este campo será actualizado, por cada actualización un trigger registrara en la tabla log los eventos del proceso
